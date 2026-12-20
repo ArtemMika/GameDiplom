@@ -5,8 +5,6 @@ DerivedDataCache/
 *.sln
 .vs/
 .idea/
-*.uasset
-*.umap
 Content/DerivedDataCache/
 *.locres
 *.locmeta
