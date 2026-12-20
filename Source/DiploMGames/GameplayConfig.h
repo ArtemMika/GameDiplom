@@ -6,15 +6,16 @@
 struct FGameplayConfig
 {
     // ===== [Stamina] — выносливость игрока =====
-    float MaxStamina = 100.0f; // бак
-    float SprintDrainPerSecond = 20.0f;  // расход в спринте
-    float RegenPerSecond = 15.0f;  // восстановление
+    float MaxStamina = 100.0f;          // бак
+    float SprintDrainPerSecond = 20.0f; // расход в спринте
+    float RegenPerSecond = 15.0f;       // восстановление
 
     // ===== [Mission] — тайминги миссии =====
-    float ObjectiveTimeLimit = 300.0f; // лимит сессии, сек
-    float EvacuationHoldTime = 15.0f;  // удержание зоны эвакуации, сек
-    float KeycardSpawnInterval = 15.0f; // период проверки спавнера ключ-карт, сек
-    float KeycardTTL = 30.0f;          // время жизни ключ-карты на уровне, сек
+    float ObjectiveTimeLimit = 300.0f;   // лимит сессии, сек
+    float EvacuationHoldTime = 15.0f;    // удержание зоны эвакуации, сек
+    float KeycardSpawnInterval = 15.0f;  // период проверки спавнера ключ-карт, сек
+    float KeycardTTL = 30.0f;            // время жизни ключ-карты на уровне, сек
+    float KeycardRespawnDelay = 5.0f;    // задержка респауна карты после исчезновения/подбора, сек
 
     // ===== [EnemySpawner] — интервал между волнами, сек =====
     float SpawnInterval = 20.0f;
@@ -26,8 +27,8 @@ struct FGameplayConfig
 
     // ===== [Effects] — тряска камеры при получении урона =====
     float ScreenShakeDamageThreshold = 15.0f; // порог урона
-    float ScreenShakeDuration = 0.35f; // длительность, сек
-    float ScreenShakeIntensity = 2.0f;  // амплитуда (градусы)
+    float ScreenShakeDuration = 0.35f;        // длительность, сек
+    float ScreenShakeIntensity = 2.0f;        // амплитуда (градусы)
 };
 
 namespace GameConfig
@@ -51,6 +52,7 @@ namespace GameConfig
             GConfig->GetFloat(TEXT("Mission"), TEXT("EvacuationHoldTime"), Cfg.EvacuationHoldTime, GGameIni);
             GConfig->GetFloat(TEXT("Mission"), TEXT("KeycardSpawnInterval"), Cfg.KeycardSpawnInterval, GGameIni);
             GConfig->GetFloat(TEXT("Mission"), TEXT("KeycardTTL"), Cfg.KeycardTTL, GGameIni);
+            GConfig->GetFloat(TEXT("Mission"), TEXT("KeycardRespawnDelay"), Cfg.KeycardRespawnDelay, GGameIni);
 
             // [EnemySpawner]
             GConfig->GetFloat(TEXT("EnemySpawner"), TEXT("SpawnInterval"), Cfg.SpawnInterval, GGameIni);

@@ -23,8 +23,12 @@ protected:
 
 private:
     FTimerHandle SpawnTimerHandle;
+    FTimerHandle RespawnTimerHandle;
     TWeakObjectPtr<AKeycardPickup> ActiveCard; // слабая ссылка: после подбора сама обнулится
 
     UFUNCTION()
     void TickSpawn();
+
+    UFUNCTION()
+    void OnCardDestroyed(AActor* DestroyedActor);
 };

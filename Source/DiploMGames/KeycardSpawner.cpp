@@ -49,6 +49,20 @@ void AKeycardSpawner::TickSpawn()
     if (Card)
     {
         ActiveCard = Card;
+        // Реагируем на исчезновение карты сразу, а не ждём ближайший тик
+        Card->OnDestroyed.AddUniqueDynamic(this, &AKeycardSpawner::OnCardDestroyed);
         UE_LOG(LogTemp, Log, TEXT("[Keycard] Spawned by %s"), *GetName());
     }
+}
+
+void AKeycardSpawner::OnCardDestroyed(AActor* DestroyedActor)
+{
+    if (ActiveCard.Get() != DestroyedActor) return;
+    ActiveCard = nullptr;
+
+    // Задержка респауна — из ini [Mission] KeycardRespawnDelay
+    const float RespawnDelay = GameConfig::Get().KeycardRespawnDelay;
+    GetWorldTimerManager().SetTimer(RespawnTimerHandle, this, &AKeycardSpawner::TickSpawn, RespawnDelay, false);
+
+    UE_LOG(LogTemp, Log, TEXT("[Keycard] Card destroyed, respawn in %.1f s"), RespawnDelay);
 }
